@@ -156,6 +156,27 @@ ol {
     display: none !important;
 }
 
+.weather-icon img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    display: block;
+}
+
+.forecast-icon img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    display: block;
+}
+
+.daily-icon img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    display: block;
+}
+
 
 /* =========================================================
    3. ACCESSIBILITY
