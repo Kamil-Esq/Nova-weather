@@ -328,6 +328,8 @@
                      CURRENT WEATHER HERO
                 =================================== -->
 
+                >
+
                 <section
                     class="current-weather-section"
                     aria-labelledby="current-weather-title"
@@ -474,6 +476,812 @@
                     </div>
 
                 </section>
+
+
+                <!-- ==================================
+                     HOURLY FORECAST
+                =================================== -->
+
+                <section
+                    class="dashboard-section"
+                    aria-labelledby="hourly-title"
+                >
+
+                    <div class="section-header">
+
+                        <div>
+
+                            <p class="section-eyebrow">
+                                TODAY
+                            </p>
+
+                            <h2 id="hourly-title">
+                                Hourly Forecast
+                            </h2>
+
+                        </div>
+
+                        <button
+                            class="section-action"
+                            type="button"
+                        >
+                            View full day
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        class="hourly-forecast"
+                        id="hourly-forecast"
+                    >
+
+                        <!-- 12 PM -->
+                        <article class="hourly-card active">
+
+                            <span class="forecast-time">
+                                Now
+                            </span>
+
+                            <div class="forecast-icon" aria-hidden="true">
+                                ☀
+                            </div>
+
+                            <strong class="forecast-temperature">
+                                27°
+                            </strong>
+
+                            <span class="forecast-rain">
+                                10%
+                            </span>
+
+                        </article>
+
+
+                        <!-- 1 PM -->
+                        <article class="hourly-card">
+
+                            <span class="forecast-time">
+                                1 PM
+                            </span>
+
+                            <div class="forecast-icon" aria-hidden="true">
+                                ☀
+                            </div>
+
+                            <strong class="forecast-temperature">
+                                28°
+                            </strong>
+
+                            <span class="forecast-rain">
+                                10%
+                            </span>
+
+                        </article>
+
+
+                        <!-- 2 PM -->
+                        <article class="hourly-card">
+
+                            <span class="forecast-time">
+                                2 PM
+                            </span>
+
+                            <div class="forecast-icon" aria-hidden="true">
+                                ☁
+                            </div>
+
+                            <strong class="forecast-temperature">
+                                28°
+                            </strong>
+
+                            <span class="forecast-rain">
+                                20%
+                            </span>
+
+                        </article>
+
+
+                        <!-- 3 PM -->
+                        <article class="hourly-card">
+
+                            <span class="forecast-time">
+                                3 PM
+                            </span>
+
+                            <div class="forecast-icon" aria-hidden="true">
+                                ☁
+                            </div>
+
+                            <strong class="forecast-temperature">
+                                27°
+                            </strong>
+
+                            <span class="forecast-rain">
+                                30%
+                            </span>
+
+                        </article>
+
+
+                        <!-- 4 PM -->
+                        <article class="hourly-card">
+
+                            <span class="forecast-time">
+                                4 PM
+                            </span>
+
+                            <div class="forecast-icon" aria-hidden="true">
+                                🌧
+                            </div>
+
+                            <strong class="forecast-temperature">
+                                26°
+                            </strong>
+
+                            <span class="forecast-rain">
+                                60%
+                            </span>
+
+                        </article>
+
+
+                        <!-- 5 PM -->
+                        <article class="hourly-card">
+
+                            <span class="forecast-time">
+                                5 PM
+                            </span>
+
+                            <div class="forecast-icon" aria-hidden="true">
+                                🌧
+                            </div>
+
+                            <strong class="forecast-temperature">
+                                25°
+                            </strong>
+
+                            <span class="forecast-rain">
+                                70%
+                            </span>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ==================================
+                     TODAY'S HIGHLIGHTS
+                =================================== -->
+
+                <section
+                    class="dashboard-section"
+                    aria-labelledby="highlights-title"
+                >
+
+                    <div class="section-header">
+
+                        <div>
+
+                            <p class="section-eyebrow">
+                                WEATHER INSIGHTS
+                            </p>
+
+                            <h2 id="highlights-title">
+                                Today's Highlights
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="highlights-grid">
+
+                        <!-- Humidity -->
+                        <article class="highlight-card">
+
+                            <div class="highlight-top">
+
+                                <span class="highlight-label">
+                                    Humidity
+                                </span>
+
+                                <span class="highlight-icon">
+                                    💧
+                                </span>
+
+                            </div>
+
+                            <strong
+                                class="highlight-value"
+                                id="humidity"
+                            >
+                                72%
+                            </strong>
+
+                            <p class="highlight-description">
+                                Comfortable humidity level
+                            </p>
+
+                        </article>
+
+
+                        <!-- Wind -->
+                        <article class="highlight-card">
+
+                            <div class="highlight-top">
+
+                                <span class="highlight-label">
+                                    Wind Speed
+                                </span>
+
+                                <span class="highlight-icon">
+                                    ≋
+                                </span>
+
+                            </div>
+
+                            <strong
+                                class="highlight-value"
+                                id="wind-speed"
+                            >
+                                12
+                                <small>km/h</small>
+                            </strong>
+
+                            <p class="highlight-description">
+                                Light breeze from the west
+                            </p>
+
+                        </article>
+
+
+                        <!-- UV -->
+                        <article class="highlight-card">
+
+                            <div class="highlight-top">
+
+                                <span class="highlight-label">
+                                    UV Index
+                                </span>
+
+                                <span class="highlight-icon">
+                                    ☀
+                                </span>
+
+                            </div>
+
+                            <strong
+                                class="highlight-value"
+                                id="uv-index"
+                            >
+                                6
+                            </strong>
+
+                            <p class="highlight-description">
+                                High, protection recommended
+                            </p>
+
+                        </article>
+
+
+                        <!-- Visibility -->
+                        <article class="highlight-card">
+
+                            <div class="highlight-top">
+
+                                <span class="highlight-label">
+                                    Visibility
+                                </span>
+
+                                <span class="highlight-icon">
+                                    ◉
+                                </span>
+
+                            </div>
+
+                            <strong
+                                class="highlight-value"
+                                id="visibility"
+                            >
+                                10
+                                <small>km</small>
+                            </strong>
+
+                            <p class="highlight-description">
+                                Excellent visibility
+                            </p>
+
+                        </article>
+
+
+                        <!-- Pressure -->
+                        <article class="highlight-card">
+
+                            <div class="highlight-top">
+
+                                <span class="highlight-label">
+                                    Pressure
+                                </span>
+
+                                <span class="highlight-icon">
+                                    ⊙
+                                </span>
+
+                            </div>
+
+                            <strong
+                                class="highlight-value"
+                                id="pressure"
+                            >
+                                1013
+                                <small>hPa</small>
+                            </strong>
+
+                            <p class="highlight-description">
+                                Normal atmospheric pressure
+                            </p>
+
+                        </article>
+
+
+                        <!-- Cloud Coverage -->
+                        <article class="highlight-card">
+
+                            <div class="highlight-top">
+
+                                <span class="highlight-label">
+                                    Cloud Cover
+                                </span>
+
+                                <span class="highlight-icon">
+                                    ☁
+                                </span>
+
+                            </div>
+
+                            <strong
+                                class="highlight-value"
+                                id="cloud-cover"
+                            >
+                                42%
+                            </strong>
+
+                            <p class="highlight-description">
+                                Partly cloudy conditions
+                            </p>
+
+                        </article>
+
+
+                        <!-- Sunrise -->
+                        <article class="highlight-card">
+
+                            <div class="highlight-top">
+
+                                <span class="highlight-label">
+                                    Sunrise
+                                </span>
+
+                                <span class="highlight-icon">
+                                    ↑
+                                </span>
+
+                            </div>
+
+                            <strong
+                                class="highlight-value"
+                                id="sunrise"
+                            >
+                                06:35
+                            </strong>
+
+                            <p class="highlight-description">
+                                Morning sunlight
+                            </p>
+
+                        </article>
+
+
+                        <!-- Sunset -->
+                        <article class="highlight-card">
+
+                            <div class="highlight-top">
+
+                                <span class="highlight-label">
+                                    Sunset
+                                </span>
+
+                                <span class="highlight-icon">
+                                    ↓
+                                </span>
+
+                            </div>
+
+                            <strong
+                                class="highlight-value"
+                                id="sunset"
+                            >
+                                18:59
+                            </strong>
+
+                            <p class="highlight-description">
+                                Evening sunlight
+                            </p>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ==================================
+                     7 DAY FORECAST
+                =================================== -->
+
+                <section
+                    class="dashboard-section"
+                    aria-labelledby="weekly-title"
+                >
+
+                    <div class="section-header">
+
+                        <div>
+
+                            <p class="section-eyebrow">
+                                EXTENDED FORECAST
+                            </p>
+
+                            <h2 id="weekly-title">
+                                7 Day Forecast
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="weekly-forecast"
+                        id="weekly-forecast"
+                    >
+
+                        <article class="daily-card">
+
+                            <span class="day-name">
+                                Today
+                            </span>
+
+                            <div
+                                class="daily-icon"
+                                aria-hidden="true"
+                            >
+                                ☀
+                            </div>
+
+                            <span class="daily-condition">
+                                Partly Cloudy
+                            </span>
+
+                            <div class="daily-temperatures">
+
+                                <strong>30°</strong>
+                                <span>23°</span>
+
+                            </div>
+
+                        </article>
+
+
+                        <article class="daily-card">
+
+                            <span class="day-name">
+                                Fri
+                            </span>
+
+                            <div
+                                class="daily-icon"
+                                aria-hidden="true"
+                            >
+                                🌧
+                            </div>
+
+                            <span class="daily-condition">
+                                Light Rain
+                            </span>
+
+                            <div class="daily-temperatures">
+
+                                <strong>27°</strong>
+                                <span>22°</span>
+
+                            </div>
+
+                        </article>
+
+
+                        <article class="daily-card">
+
+                            <span class="day-name">
+                                Sat
+                            </span>
+
+                            <div
+                                class="daily-icon"
+                                aria-hidden="true"
+                            >
+                                ☁
+                            </div>
+
+                            <span class="daily-condition">
+                                Cloudy
+                            </span>
+
+                            <div class="daily-temperatures">
+
+                                <strong>28°</strong>
+                                <span>23°</span>
+
+                            </div>
+
+                        </article>
+
+
+                        <article class="daily-card">
+
+                            <span class="day-name">
+                                Sun
+                            </span>
+
+                            <div
+                                class="daily-icon"
+                                aria-hidden="true"
+                            >
+                                ☀
+                            </div>
+
+                            <span class="daily-condition">
+                                Sunny
+                            </span>
+
+                            <div class="daily-temperatures">
+
+                                <strong>30°</strong>
+                                <span>24°</span>
+
+                            </div>
+
+                        </article>
+
+
+                        <article class="daily-card">
+
+                            <span class="day-name">
+                                Mon
+                            </span>
+
+                            <div
+                                class="daily-icon"
+                                aria-hidden="true"
+                            >
+                                🌧
+                            </div>
+
+                            <span class="daily-condition">
+                                Rain
+                            </span>
+
+                            <div class="daily-temperatures">
+
+                                <strong>27°</strong>
+                                <span>23°</span>
+
+                            </div>
+
+                        </article>
+
+
+                        <article class="daily-card">
+
+                            <span class="day-name">
+                                Tue
+                            </span>
+
+                            <div
+                                class="daily-icon"
+                                aria-hidden="true"
+                            >
+                                ☁
+                            </div>
+
+                            <span class="daily-condition">
+                                Cloudy
+                            </span>
+
+                            <div class="daily-temperatures">
+
+                                <strong>28°</strong>
+                                <span>23°</span>
+
+                            </div>
+
+                        </article>
+
+
+                        <article class="daily-card">
+
+                            <span class="day-name">
+                                Wed
+                            </span>
+
+                            <div
+                                class="daily-icon"
+                                aria-hidden="true"
+                            >
+                                ☀
+                            </div>
+
+                            <span class="daily-condition">
+                                Sunny
+                            </span>
+
+                            <div class="daily-temperatures">
+
+                                <strong>31°</strong>
+                                <span>24°</span>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                    class="current-weather-section"
+                    aria-labelledby="current-weather-title"
+                >
+
+                    <div class="weather-hero">
+
+                        <!-- Location -->
+                        <div class="weather-location">
+
+                            <div class="location-label">
+
+                                <svg
+                                    width="18"
+                                    height="18"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        d="M20 10C20 15 12 21 12 21C12 21 4 15 4 10C4 5.58 7.58 2 12 2C16.42 2 20 5.58 20 10Z"
+                                        stroke="currentColor"
+                                        stroke-width="1.8"
+                                    />
+
+                                    <circle
+                                        cx="12"
+                                        cy="10"
+                                        r="2.5"
+                                        stroke="currentColor"
+                                        stroke-width="1.8"
+                                    />
+                                </svg>
+
+                                <span id="current-city">
+                                    Lagos, Nigeria
+                                </span>
+
+                            </div>
+
+                            <p id="current-date">
+                                Wednesday, August 20
+                            </p>
+
+                        </div>
+
+
+                        <!-- Main Weather -->
+                        <div class="main-weather">
+
+                            <div class="weather-icon-container">
+
+                                <div
+                                    class="weather-icon"
+                                    id="current-weather-icon"
+                                    aria-hidden="true"
+                                >
+                                    ☀
+                                </div>
+
+                            </div>
+
+
+                            <div class="temperature-container">
+
+                                <h1
+                                    id="current-temperature"
+                                    class="current-temperature"
+                                >
+                                    27°
+                                </h1>
+
+                                <div class="temperature-details">
+
+                                    <h2 id="current-condition">
+                                        Partly Cloudy
+                                    </h2>
+
+                                    <p id="weather-description">
+                                        Warm with scattered clouds
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Secondary Weather Info -->
+                        <div class="hero-details">
+
+                            <div class="hero-detail">
+
+                                <span>Feels like</span>
+
+                                <strong id="feels-like">
+                                    29°
+                                </strong>
+
+                            </div>
+
+                            <div class="hero-detail-divider"></div>
+
+                            <div class="hero-detail">
+
+                                <span>High</span>
+
+                                <strong id="today-high">
+                                    30°
+                                </strong>
+
+                            </div>
+
+                            <div class="hero-detail-divider"></div>
+
+                            <div class="hero-detail">
+
+                                <span>Low</span>
+
+                                <strong id="today-low">
+                                    23°
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Refresh Indicator -->
+                    <div class="weather-status">
+
+                        <span
+                            class="status-indicator"
+                            aria-hidden="true"
+                        ></span>
+
+                        <spa
 
 
                 <!-- ==================================
