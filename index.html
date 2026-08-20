@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="NovaWeather, a modern weather dashboard providing real time weather information, forecasts and weather insights."
+    >
+
+    <meta
+        name="theme-color"
+        content="#000E93"
+    >
+
+    <title>NovaWeather | Weather Dashboard</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Application Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+    <!-- ==========================================
+         APPLICATION
+    =========================================== -->
+
+    <div class="app">
+
+        <!-- ======================================
+             HEADER
+        ======================================= -->
+
+        <header class="app-header">
+
+            <div class="header-container">
+
+                <!-- Logo -->
+                <a href="index.html" class="brand" aria-label="NovaWeather Home">
+
+                    <div class="brand-icon" aria-hidden="true">
+                        N
+                    </div>
+
+                    <div class="brand-text">
+                        <span class="brand-name">Nova</span>
+                        <span class="brand-weather">Weather</span>
+                    </div>
+
+                </a>
+
+
+                <!-- Search -->
+                <div class="search-wrapper">
+
+                    <form
+                        class="search-form"
+                        id="weather-search-form"
+                        role="search"
+                    >
+
+                        <div class="search-input-container">
+
+                            <svg
+                                class="search-icon"
+                                width="20"
+                                height="20"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                aria-hidden="true"
+                            >
+                                <circle
+                                    cx="11"
+                                    cy="11"
+                                    r="7"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                />
+
+                                <path
+                                    d="M20 20L16.65 16.65"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                />
+                            </svg>
+
+                            <input
+                                type="search"
+                                id="city-search"
+                                name="city"
+                                placeholder="Search city..."
+                                autocomplete="off"
+                                aria-label="Search for a city"
+                                aria-controls="search-suggestions"
+                            >
+
+                            <button
+                                type="button"
+                                class="clear-search"
+                                id="clear-search"
+                                aria-label="Clear search"
+                                hidden
+                            >
+                                ×
+                            </button>
+
+                        </div>
+
+                        <!-- Search Suggestions -->
+                        <div
+                            class="search-suggestions"
+                            id="search-suggestions"
+                            role="listbox"
+                            hidden
+                        >
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+                <!-- Header Actions -->
+                <div class="header-actions">
+
+                    <button
+                        class="header-action location-button"
+                        id="current-location"
+                        type="button"
+                        aria-label="Use my current location"
+                        title="Use my current location"
+                    >
+
+                        <svg
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            aria-hidden="true"
+                        >
+                            <path
+                                d="M12 21C16.4183 21 20 17.4183 20 13C20 8.58172 16.4183 5 12 5C7.58172 5 4 8.58172 4 13C4 17.4183 7.58172 21 12 21Z"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                            />
+
+                            <path
+                                d="M12 2V5"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                            />
+
+                            <path
+                                d="M12 21V22"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                            />
+
+                            <circle
+                                cx="12"
+                                cy="13"
+                                r="2.5"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                            />
+                        </svg>
+
+                        <span>My Location</span>
+
+                    </button>
+
+
+                    <!-- Theme Toggle -->
+                    <button
+                        class="header-action icon-button"
+                        id="theme-toggle"
+                        type="button"
+                        aria-label="Toggle theme"
+                        title="Toggle theme"
+                    >
+
+                        <svg
+                            class="theme-icon"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            aria-hidden="true"
+                        >
+                            <circle
+                                cx="12"
+                                cy="12"
+                                r="4"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                            />
+
+                            <path
+                                d="M12 2V4"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                            />
+
+                            <path
+                                d="M12 20V22"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                            />
+
+                            <path
+                                d="M4.93 4.93L6.34 6.34"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                            />
+
+                            <path
+                                d="M17.66 17.66L19.07 19.07"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                            />
+
+                            <path
+                                d="M2 12H4"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                            />
+
+                            <path
+                                d="M20 12H22"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                            />
+
+                            <path
+                                d="M4.93 19.07L6.34 17.66"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                            />
+
+                            <path
+                                d="M17.66 6.34L19.07 4.93"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                            />
+
+                        </svg>
+
+                    </button>
+
+
+                    <!-- Settings -->
+                    <button
+                        class="header-action icon-button"
+                        id="settings-button"
+                        type="button"
+                        aria-label="Open settings"
+                        title="Settings"
+                    >
+
+                        <svg
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            aria-hidden="true"
+                        >
+                            <path
+                                d="M12 15.5C13.933 15.5 15.5 13.933 15.5 12C15.5 10.067 13.933 8.5 12 8.5C10.067 8.5 8.5 10.067 8.5 12C8.5 13.933 10.067 15.5 12 15.5Z"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                            />
+
+                            <path
+                                d="M19.4 15A1.65 1.65 0 0 0 19.73 16.82L19.8 16.9L17.9 18.8L17.82 18.73A1.65 1.65 0 0 0 16 18.4A1.65 1.65 0 0 0 15 19.9V20H9V19.9A1.65 1.65 0 0 0 8 18.4A1.65 1.65 0 0 0 6.18 18.73L6.1 18.8L4.2 16.9L4.27 16.82A1.65 1.65 0 0 0 4.6 15A1.65 1.65 0 0 0 3 14H2.9V9H3A1.65 1.65 0 0 0 4.6 9A1.65 1.65 0 0 0 4.27 7.18L4.2 7.1L6.1 5.2L6.18 5.27A1.65 1.65 0 0 0 8 5.6A1.65 1.65 0 0 0 9 4.1V4H15V4.1A1.65 1.65 0 0 0 16 5.6A1.65 1.65 0 0 0 17.82 5.27L17.9 5.2L19.8 7.1L19.73 7.18A1.65 1.65 0 0 0 19.4 9A1.65 1.65 0 0 0 21 9H21.1V14H21A1.65 1.65 0 0 0 19.4 15Z"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                stroke-linejoin="round"
+                            />
+
+                        </svg>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ======================================
+             MAIN CONTENT
+        ======================================= -->
+
+        <main class="main-content">
+
+            <div class="dashboard-container">
+
+
+                <!-- ==================================
+                     CURRENT WEATHER HERO
+                =================================== -->
+
+                <section
+                    class="current-weather-section"
+                    aria-labelledby="current-weather-title"
+                >
+
+                    <div class="weather-hero">
+
+                        <!-- Location -->
+                        <div class="weather-location">
+
+                            <div class="location-label">
+
+                                <svg
+                                    width="18"
+                                    height="18"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        d="M20 10C20 15 12 21 12 21C12 21 4 15 4 10C4 5.58 7.58 2 12 2C16.42 2 20 5.58 20 10Z"
+                                        stroke="currentColor"
+                                        stroke-width="1.8"
+                                    />
+
+                                    <circle
+                                        cx="12"
+                                        cy="10"
+                                        r="2.5"
+                                        stroke="currentColor"
+                                        stroke-width="1.8"
+                                    />
+                                </svg>
+
+                                <span id="current-city">
+                                    Lagos, Nigeria
+                                </span>
+
+                            </div>
+
+                            <p id="current-date">
+                                Wednesday, August 20
+                            </p>
+
+                        </div>
+
+
+                        <!-- Main Weather -->
+                        <div class="main-weather">
+
+                            <div class="weather-icon-container">
+
+                                <div
+                                    class="weather-icon"
+                                    id="current-weather-icon"
+                                    aria-hidden="true"
+                                >
+                                    ☀
+                                </div>
+
+                            </div>
+
+
+                            <div class="temperature-container">
+
+                                <h1
+                                    id="current-temperature"
+                                    class="current-temperature"
+                                >
+                                    27°
+                                </h1>
+
+                                <div class="temperature-details">
+
+                                    <h2 id="current-condition">
+                                        Partly Cloudy
+                                    </h2>
+
+                                    <p id="weather-description">
+                                        Warm with scattered clouds
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Secondary Weather Info -->
+                        <div class="hero-details">
+
+                            <div class="hero-detail">
+
+                                <span>Feels like</span>
+
+                                <strong id="feels-like">
+                                    29°
+                                </strong>
+
+                            </div>
+
+                            <div class="hero-detail-divider"></div>
+
+                            <div class="hero-detail">
+
+                                <span>High</span>
+
+                                <strong id="today-high">
+                                    30°
+                                </strong>
+
+                            </div>
+
+                            <div class="hero-detail-divider"></div>
+
+                            <div class="hero-detail">
+
+                                <span>Low</span>
+
+                                <strong id="today-low">
+                                    23°
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Refresh Indicator -->
+                    <div class="weather-status">
+
+                        <span
+                            class="status-indicator"
+                            aria-hidden="true"
+                        ></span>
+
+                        <span>
+                            Updated just now
+                        </span>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ==================================
+                     HOURLY FORECAST
+                =================================== -->
+
+                <section
+                    class="dashboard-section"
+                    aria-labelledby="hourly-title"
+                >
+
+                    <div class="section-header">
+
+                        <div>
+
+                            <p class="section-eyebrow">
+                                TODAY
+                            </p>
+
+                            <h2 id="hourly-title">
+                                Hourly Forecast
+                            </h2>
+
+                        </div>
+
+                        <button
+                            class="section-action"
+                            type="button"
+                        >
+                            View full day
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        class="hourly-forecast"
+                        id="hourly-forecast"
+                    >
+
+                        <!-- 12 PM -->
+                        <article class="hourly-card active">
+
+                            <span class="forecast-time">
+                                Now
+                            </span>
+
+                            <div class="forecast-icon" aria-hidden="true">
+                                ☀
+                            </div>
+
+                            <strong class="forecast-temperature">
+                                27°
+                            </strong>
+
+                            <span class="forecast-rain">
+                                10%
+                            </span>
+
+                        </article>
+
+
+                        <!-- 1 PM -->
+                        <article class="hourly-card">
+
+                            <span class="forecast-time">
+                                1 PM
+                            </span>
+
+                            <div class="forecast-icon" aria-hidden="true">
+                                ☀
+                            </div>
+
+                            <strong class="forecast-temperature">
+                                28°
+                            </strong>
+
+                            <span class="forecast-rain">
+                                10%
+                            </span>
+
+                        </article>
+
+
+                        <!-- 2 PM -->
+                        <article class="hourly-card">
+
+                            <span class="forecast-time">
+                                2 PM
+                            </span>
+
+                            <div class="forecast-icon" aria-hidden="true">
+                                ☁
+                            </div>
+
+                            <strong class="forecast-temperature">
+                                28°
+                            </strong>
+
+                            <span class="forecast-rain">
+                                20%
+                            </span>
+
+                        </article>
+
+
+                        <!-- 3 PM -->
+                        <article class="hourly-card">
+
+                            <span class="forecast-time">
+                                3 PM
+                            </span>
+
+                            <div class="forecast-icon" aria-hidden="true">
+                                ☁
+                            </div>
+
+                            <strong class="forecast-temperature">
+                                27°
+                            </strong>
+
+                            <span class="forecast-rain">
+                                30%
+                            </span>
+
+                        </article>
+
+
+                        <!-- 4 PM -->
+                        <article class="hourly-card">
+
+                            <span class="forecast-time">
+                                4 PM
+                            </span>
+
+                            <div class="forecast-icon" aria-hidden="true">
+                                🌧
+                            </div>
+
+                            <strong class="forecast-temperature">
+                                26°
+                            </strong>
+
+                            <span class="forecast-rain">
+                                60%
+                            </span>
+
+                        </article>
+
+
+                        <!-- 5 PM -->
+                        <article class="hourly-card">
+
+                            <span class="forecast-time">
+                                5 PM
+                            </span>
+
+                            <div class="forecast-icon" aria-hidden="true">
+                                🌧
+                            </div>
+
+                            <strong class="forecast-temperature">
+                                25°
+                            </strong>
+
+                            <span class="forecast-rain">
+                                70%
+                            </span>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ==================================
+                     TODAY'S HIGHLIGHTS
+                =================================== -->
+
+                <section
+                    class="dashboard-section"
+                    aria-labelledby="highlights-title"
+                >
+
+                    <div class="section-header">
+
+                        <div>
+
+                            <p class="section-eyebrow">
+                                WEATHER INSIGHTS
+                            </p>
+
+                            <h2 id="highlights-title">
+                                Today's Highlights
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="highlights-grid">
+
+                        <!-- Humidity -->
+                        <article class="highlight-card">
+
+                            <div class="highlight-top">
+
+                                <span class="highlight-label">
+                                    Humidity
+                                </span>
+
+                                <span class="highlight-icon">
+                                    💧
+                                </span>
+
+                            </div>
+
+                            <strong
+                                class="highlight-value"
+                                id="humidity"
+                            >
+                                72%
+                            </strong>
+
+                            <p class="highlight-description">
+                                Comfortable humidity level
+                            </p>
+
+                        </article>
+
+
+                        <!-- Wind -->
+                        <article class="highlight-card">
+
+                            <div class="highlight-top">
+
+                                <span class="highlight-label">
+                                    Wind Speed
+                                </span>
+
+                                <span class="highlight-icon">
+                                    ≋
+                                </span>
+
+                            </div>
+
+                            <strong
+                                class="highlight-value"
+                                id="wind-speed"
+                            >
+                                12
+                                <small>km/h</small>
+                            </strong>
+
+                            <p class="highlight-description">
+                                Light breeze from the west
+                            </p>
+
+                        </article>
+
+
+                        <!-- UV -->
+                        <article class="highlight-card">
+
+                            <div class="highlight-top">
+
+                                <span class="highlight-label">
+                                    UV Index
+                                </span>
+
+                                <span class="highlight-icon">
+                                    ☀
+                                </span>
+
+                            </div>
+
+                            <strong
+                                class="highlight-value"
+                                id="uv-index"
+                            >
+                                6
+                            </strong>
+
+                            <p class="highlight-description">
+                                High, protection recommended
+                            </p>
+
+                        </article>
+
+
+                        <!-- Visibility -->
+                        <article class="highlight-card">
+
+                            <div class="highlight-top">
+
+                                <span class="highlight-label">
+                                    Visibility
+                                </span>
+
+                                <span class="highlight-icon">
+                                    ◉
+                                </span>
+
+                            </div>
+
+                            <strong
+                                class="highlight-value"
+                                id="visibility"
+                            >
+                                10
+                                <small>km</small>
+                            </strong>
+
+                            <p class="highlight-description">
+                                Excellent visibility
+                            </p>
+
+                        </article>
+
+
+                        <!-- Pressure -->
+                        <article class="highlight-card">
+
+                            <div class="highlight-top">
+
+                                <span class="highlight-label">
+                                    Pressure
+                                </span>
+
+                                <span class="highlight-icon">
+                                    ⊙
+                                </span>
+
+                            </div>
+
+                            <strong
+                                class="highlight-value"
+                                id="pressure"
+                            >
+                                1013
+                                <small>hPa</small>
+                            </strong>
+
+                            <p class="highlight-description">
+                                Normal atmospheric pressure
+                            </p>
+
+                        </article>
+
+
+                        <!-- Cloud Coverage -->
+                        <article class="highlight-card">
+
+                            <div class="highlight-top">
+
+                                <span class="highlight-label">
+                                    Cloud Cover
+                                </span>
+
+                                <span class="highlight-icon">
+                                    ☁
+                                </span>
+
+                            </div>
+
+                            <strong
+                                class="highlight-value"
+                                id="cloud-cover"
+                            >
+                                42%
+                            </strong>
+
+                            <p class="highlight-description">
+                                Partly cloudy conditions
+                            </p>
+
+                        </article>
+
+
+                        <!-- Sunrise -->
+                        <article class="highlight-card">
+
+                            <div class="highlight-top">
+
+                                <span class="highlight-label">
+                                    Sunrise
+                                </span>
+
+                                <span class="highlight-icon">
+                                    ↑
+                                </span>
+
+                            </div>
+
+                            <strong
+                                class="highlight-value"
+                                id="sunrise"
+                            >
+                                06:35
+                            </strong>
+
+                            <p class="highlight-description">
+                                Morning sunlight
+                            </p>
+
+                        </article>
+
+
+                        <!-- Sunset -->
+                        <article class="highlight-card">
+
+                            <div class="highlight-top">
+
+                                <span class="highlight-label">
+                                    Sunset
+                                </span>
+
+                                <span class="highlight-icon">
+                                    ↓
+                                </span>
+
+                            </div>
+
+                            <strong
+                                class="highlight-value"
+                                id="sunset"
+                            >
+                                18:59
+                            </strong>
+
+                            <p class="highlight-description">
+                                Evening sunlight
+                            </p>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ==================================
+                     7 DAY FORECAST
+                =================================== -->
+
+                <section
+                    class="dashboard-section"
+                    aria-labelledby="weekly-title"
+                >
+
+                    <div class="section-header">
+
+                        <div>
+
+                            <p class="section-eyebrow">
+                                EXTENDED FORECAST
+                            </p>
+
+                            <h2 id="weekly-title">
+                                7 Day Forecast
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="weekly-forecast"
+                        id="weekly-forecast"
+                    >
+
+                        <article class="daily-card">
+
+                            <span class="day-name">
+                                Today
+                            </span>
+
+                            <div
+                                class="daily-icon"
+                                aria-hidden="true"
+                            >
+                                ☀
+                            </div>
+
+                            <span class="daily-condition">
+                                Partly Cloudy
+                            </span>
+
+                            <div class="daily-temperatures">
+
+                                <strong>30°</strong>
+                                <span>23°</span>
+
+                            </div>
+
+                        </article>
+
+
+                        <article class="daily-card">
+
+                            <span class="day-name">
+                                Fri
+                            </span>
+
+                            <div
+                                class="daily-icon"
+                                aria-hidden="true"
+                            >
+                                🌧
+                            </div>
+
+                            <span class="daily-condition">
+                                Light Rain
+                            </span>
+
+                            <div class="daily-temperatures">
+
+                                <strong>27°</strong>
+                                <span>22°</span>
+
+                            </div>
+
+                        </article>
+
+
+                        <article class="daily-card">
+
+                            <span class="day-name">
+                                Sat
+                            </span>
+
+                            <div
+                                class="daily-icon"
+                                aria-hidden="true"
+                            >
+                                ☁
+                            </div>
+
+                            <span class="daily-condition">
+                                Cloudy
+                            </span>
+
+                            <div class="daily-temperatures">
+
+                                <strong>28°</strong>
+                                <span>23°</span>
+
+                            </div>
+
+                        </article>
+
+
+                        <article class="daily-card">
+
+                            <span class="day-name">
+                                Sun
+                            </span>
+
+                            <div
+                                class="daily-icon"
+                                aria-hidden="true"
+                            >
+                                ☀
+                            </div>
+
+                            <span class="daily-condition">
+                                Sunny
+                            </span>
+
+                            <div class="daily-temperatures">
+
+                                <strong>30°</strong>
+                                <span>24°</span>
+
+                            </div>
+
+                        </article>
+
+
+                        <article class="daily-card">
+
+                            <span class="day-name">
+                                Mon
+                            </span>
+
+                            <div
+                                class="daily-icon"
+                                aria-hidden="true"
+                            >
+                                🌧
+                            </div>
+
+                            <span class="daily-condition">
+                                Rain
+                            </span>
+
+                            <div class="daily-temperatures">
+
+                                <strong>27°</strong>
+                                <span>23°</span>
+
+                            </div>
+
+                        </article>
+
+
+                        <article class="daily-card">
+
+                            <span class="day-name">
+                                Tue
+                            </span>
+
+                            <div
+                                class="daily-icon"
+                                aria-hidden="true"
+                            >
+                                ☁
+                            </div>
+
+                            <span class="daily-condition">
+                                Cloudy
+                            </span>
+
+                            <div class="daily-temperatures">
+
+                                <strong>28°</strong>
+                                <span>23°</span>
+
+                            </div>
+
+                        </article>
+
+
+                        <article class="daily-card">
+
+                            <span class="day-name">
+                                Wed
+                            </span>
+
+                            <div
+                                class="daily-icon"
+                                aria-hidden="true"
+                            >
+                                ☀
+                            </div>
+
+                            <span class="daily-condition">
+                                Sunny
+                            </span>
+
+                            <div class="daily-temperatures">
+
+                                <strong>31°</strong>
+                                <span>24°</span>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ==================================
+                     RECENT SEARCHES
+                =================================== -->
+
+                <section
+                    class="recent-section"
+                    id="recent-searches-section"
+                    aria-labelledby="recent-title"
+                >
+
+                    <div class="section-header">
+
+                        <div>
+
+                            <p class="section-eyebrow">
+                                YOUR ACTIVITY
+                            </p>
+
+                            <h2 id="recent-title">
+                                Recent Searches
+                            </h2>
+
+                        </div>
+
+                        <button
+                            class="section-action danger-action"
+                            id="clear-history"
+                            type="button"
+                        >
+                            Clear history
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        class="recent-searches"
+                        id="recent-searches"
+                    >
+
+                        <button
+                            class="recent-city"
+                            type="button"
+                            data-city="Lagos"
+                        >
+                            <span class="recent-city-icon">
+                                ◉
+                            </span>
+
+                            <span>
+                                Lagos, Nigeria
+                            </span>
+                        </button>
+
+
+                        <button
+                            class="recent-city"
+                            type="button"
+                            data-city="Abuja"
+                        >
+                            <span class="recent-city-icon">
+                                ◉
+                            </span>
+
+                            <span>
+                                Abuja, Nigeria
+                            </span>
+                        </button>
+
+
+                        <button
+                            class="recent-city"
+                            type="button"
+                            data-city="London"
+                        >
+                            <span class="recent-city-icon">
+                                ◉
+                            </span>
+
+                            <span>
+                                London, United Kingdom
+                            </span>
+                        </button>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+
+        <!-- ======================================
+             FOOTER
+        ======================================= -->
+
+        <footer class="app-footer">
+
+            <div class="footer-container">
+
+                <div class="footer-brand">
+
+                    <div class="brand small-brand">
+
+                        <div
+                            class="brand-icon"
+                            aria-hidden="true"
+                        >
+                            N
+                        </div>
+
+                        <div class="brand-text">
+
+                            <span class="brand-name">
+                                Nova
+                            </span>
+
+                            <span class="brand-weather">
+                                Weather
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <p>
+                        Weather, simplified.
+                    </p>
+
+                </div>
+
+
+                <div class="footer-meta">
+
+                    <span>
+                        NovaWeather v1.0
+                    </span>
+
+                    <span>
+                        © 2026 NovaWeather
+                    </span>
+
+                </div>
+
+            </div>
+
+        </footer>
+
+    </div>
+
+
+    <!-- ==========================================
+         SETTINGS DRAWER
+    =========================================== -->
+
+    <aside
+        class="settings-drawer"
+        id="settings-drawer"
+        aria-labelledby="settings-title"
+        aria-hidden="true"
+    >
+
+        <div class="drawer-header">
+
+            <div>
+
+                <p class="section-eyebrow">
+                    PREFERENCES
+                </p>
+
+                <h2 id="settings-title">
+                    Settings
+                </h2>
+
+            </div>
+
+            <button
+                class="drawer-close"
+                id="close-settings"
+                type="button"
+                aria-label="Close settings"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div class="settings-content">
+
+            <!-- Theme -->
+            <div class="setting-group">
+
+                <div class="setting-info">
+
+                    <strong>
+                        Appearance
+                    </strong>
+
+                    <span>
+                        Choose your preferred theme
+                    </span>
+
+                </div>
+
+                <select
+                    id="theme-select"
+                    class="setting-select"
+                >
+
+                    <option value="system">
+                        System
+                    </option>
+
+                    <option value="light">
+                        Light
+                    </option>
+
+                    <option value="dark">
+                        Dark
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Temperature -->
+            <div class="setting-group">
+
+                <div class="setting-info">
+
+                    <strong>
+                        Temperature Unit
+                    </strong>
+
+                    <span>
+                        Select how temperature is displayed
+                    </span>
+
+                </div>
+
+                <select
+                    id="temperature-unit"
+                    class="setting-select"
+                >
+
+                    <option value="celsius">
+                        Celsius °C
+                    </option>
+
+                    <option value="fahrenheit">
+                        Fahrenheit °F
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Wind -->
+            <div class="setting-group">
+
+                <div class="setting-info">
+
+                    <strong>
+                        Wind Speed
+                    </strong>
+
+                    <span>
+                        Select your preferred unit
+                    </span>
+
+                </div>
+
+                <select
+                    id="wind-unit"
+                    class="setting-select"
+                >
+
+                    <option value="kmh">
+                        km/h
+                    </option>
+
+                    <option value="mph">
+                        mph
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Refresh -->
+            <button
+                class="setting-button"
+                id="refresh-weather"
+                type="button"
+            >
+
+                <span>
+                    Refresh Weather
+                </span>
+
+                <span aria-hidden="true">
+                    ↻
+                </span>
+
+            </button>
+
+
+            <!-- Clear Cache -->
+            <button
+                class="setting-button secondary-setting-button"
+                id="clear-cache"
+                type="button"
+            >
+
+                <span>
+                    Clear Cached Data
+                </span>
+
+                <span aria-hidden="true">
+                    ⌫
+                </span>
+
+            </button>
+
+
+            <div class="settings-about">
+
+                <span>
+                    NovaWeather
+                </span>
+
+                <small>
+                    Version 1.0.0
+                </small>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- Drawer Overlay -->
+    <div
+        class="drawer-overlay"
+        id="drawer-overlay"
+        hidden
+    ></div>
+
+
+    <!-- ==========================================
+         LOADING OVERLAY
+    =========================================== -->
+
+    <div
+        class="loading-overlay"
+        id="loading-overlay"
+        aria-hidden="true"
+    >
+
+        <div class="loading-content">
+
+            <div class="loading-spinner"></div>
+
+            <p>
+                Getting weather data...
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==========================================
+         ERROR TOAST
+    =========================================== -->
+
+    <div
+        class="toast"
+        id="toast"
+        role="status"
+        aria-live="polite"
+        hidden
+    >
+
+        <span
+            class="toast-icon"
+            aria-hidden="true"
+        >
+            !
+        </span>
+
+        <span
+            class="toast-message"
+            id="toast-message"
+        >
+            Something went wrong.
+        </span>
+
+        <button
+            class="toast-close"
+            id="toast-close"
+            type="button"
+            aria-label="Close notification"
+        >
+            ×
+        </button>
+
+    </div>
+
+
+    <!-- ==========================================
+         JAVASCRIPT
+    =========================================== -->
+
+    <script type="module" src="js/app.js"></script>
+
+</body>
+</html>
